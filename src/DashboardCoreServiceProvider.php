@@ -11,6 +11,7 @@ use Dkvadratu\DashboardCore\Console\InstallRedirectsCommand;
 use Dkvadratu\DashboardCore\Console\PruneLogsCommand;
 use Dkvadratu\DashboardCore\Http\Middleware\RedirectRequests;
 use Dkvadratu\DashboardCore\Listeners\LogApiRequest;
+use Filament\Auth\MultiFactor\Email\Notifications\VerifyEmailAuthentication;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Http\Events\RequestHandled;
@@ -22,6 +23,10 @@ class DashboardCoreServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__.'/../config/dashboard.php', 'dashboard');
+
+        $this->app->resolving(VerifyEmailAuthentication::class, static function (VerifyEmailAuthentication $notification): void {
+            $notification->onConnection('sync');
+        });
     }
 
     public function boot(): void

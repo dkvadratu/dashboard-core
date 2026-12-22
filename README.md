@@ -56,6 +56,14 @@ Naujo vartotojo `is_admin=false`. `dashboard:admin email` suteikia prieigą, `da
 
 Panelės adresas nustatomas `app/Providers/Filament/AdminPanelProvider.php` → `->path('adm')`, health kelias – `bootstrap/app.php`. Panelės ID yra `admin`.
 
+### 2FA laiškų siuntimas
+
+Aktyvuojant 2FA, prisijungiant ir pakartotinai prašant kodo, Filament išsiunčia kodą el. paštu iš karto, net jei eilės darbuotojas sustabdytas. Paketo `DashboardCoreServiceProvider` automatiškai parenka `sync` jungtį Filament pranešimui `VerifyEmailAuthentication`. Pakanka atnaujinti paketą. Papildomai konfigūruoti panelės ar keisti `QUEUE_CONNECTION` nereikia.
+
+Kitų laiškų ir foninių užduočių eilės, kodų galiojimo laikas ir bandymų ribojimai nesikeičia. Siuntimas vyksta užklausos metu, todėl SMTP serverio delsa ar klaida gali paveikti prisijungimą. Su `MAIL_MAILER=log` kodas įrašomas į žurnalą.
+
+Po atnaujinimo vykdyk `php artisan optimize:clear` ir atkurk diegime naudojamas talpyklas. Jau eilėje laukiančių senų pranešimų šis pakeitimas neperkelia.
+
 ## 3. Žurnalai ir talpykla
 
 Užklausų registravimo jungikliai išsaugoti; numatytai visi išjungti:

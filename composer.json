@@ -10,6 +10,9 @@
         "achyutn/filament-log-viewer": "^2.2",
         "sentry/sentry-laravel": "^4.25"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^12.0 || ^13.0"
+    },
     "autoload": {
         "psr-4": {
             "Dkvadratu\\DashboardCore\\": "src/"

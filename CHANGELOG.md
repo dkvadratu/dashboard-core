@@ -1,5 +1,9 @@
 # Pakeitimų istorija
 
+## Neišleista
+
+- Paketo `DashboardCoreServiceProvider` automatiškai parenka `sync` jungtį Filament 2FA laiškams aktyvuojant 2FA, prisijungiant ir pakartotinai siunčiant kodą. Kitų laiškų ir foninių užduočių eilės nesikeičia.
+
 ## v1.0.0 — 2026-11-24
 
 Pirmas stabilus leidimas.

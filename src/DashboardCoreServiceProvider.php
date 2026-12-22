@@ -8,6 +8,7 @@ use Dkvadratu\DashboardCore\Console\CodeTipsCommand;
 use Dkvadratu\DashboardCore\Console\InstallCommand;
 use Dkvadratu\DashboardCore\Console\InstallMcpCommand;
 use Dkvadratu\DashboardCore\Console\InstallRedirectsCommand;
+use Dkvadratu\DashboardCore\Console\InstallUserCrudCommand;
 use Dkvadratu\DashboardCore\Console\PruneLogsCommand;
 use Dkvadratu\DashboardCore\Http\Middleware\RedirectRequests;
 use Dkvadratu\DashboardCore\Listeners\LogApiRequest;
@@ -42,7 +43,7 @@ class DashboardCoreServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
-            $this->commands([InstallCommand::class, InstallMcpCommand::class, InstallRedirectsCommand::class, BoostCommand::class, CodeTipsCommand::class, AdminCommand::class, PruneLogsCommand::class]);
+            $this->commands([InstallCommand::class, InstallMcpCommand::class, InstallRedirectsCommand::class, InstallUserCrudCommand::class, BoostCommand::class, CodeTipsCommand::class, AdminCommand::class, PruneLogsCommand::class]);
         }
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('dashboard:prune-logs')->daily()->withoutOverlapping();

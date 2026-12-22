@@ -9,6 +9,7 @@ use Dkvadratu\DashboardCore\Filament\Pages\ProjectReadme;
 use Dkvadratu\DashboardCore\Filament\Resources\ApiRequestLogs\ApiRequestLogResource;
 use Dkvadratu\DashboardCore\Filament\Resources\QueuedJobs\QueuedJobResource;
 use Dkvadratu\DashboardCore\Filament\Resources\Redirects\RedirectResource;
+use Dkvadratu\DashboardCore\Filament\Resources\Users\UserResource;
 use Dkvadratu\DashboardCore\Http\Middleware\EnsureAdminIpAllowed;
 use Dkvadratu\DashboardCore\Http\Middleware\EnsureDashboardAdmin;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
@@ -53,6 +54,10 @@ class DashboardPlugin implements Plugin
             && class_exists(Server::class)
             && class_exists(Sanctum::class)) {
             $panel->pages([McpTokens::class]);
+        }
+
+        if (UserResource::isEnabled()) {
+            $panel->resources([UserResource::class]);
         }
 
         if (config('dashboard-redirects.enabled', false)) {

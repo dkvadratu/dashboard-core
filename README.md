@@ -20,7 +20,7 @@ Reikalavimai: PHP 8.5+, Laravel 13, Filament 5.5+. Automatinis diegiklis skirtas
 | `/uupp` | Laravel health check |
 | `/api/status` | Paprastas API statuso pavyzdys |
 
-MCP serveris, „MCP tokens“ puslapis, Sanctum migracijos, URL nukreipimai ir Boost paruošimas diegiami atskirai. Sentry priklausomybė ir klaidų integracija paliktos suderinamumui; siuntimui reikia sukonfigūruoto DSN.
+Vartotojų CRUD, MCP serveris, „MCP tokens“ puslapis, Sanctum migracijos, URL nukreipimai ir Boost paruošimas diegiami atskirai. Sentry priklausomybė ir klaidų integracija paliktos suderinamumui; siuntimui reikia sukonfigūruoto DSN.
 
 ## 2. Naujo projekto diegimas
 
@@ -83,6 +83,25 @@ Queue peržiūra naudoja aktyvią `QUEUE_CONNECTION`: `database` darbai rodomi, 
 Cache veiksmas kviečia `Cache::flush()`, todėl numatytą cache store skirk tik šiai aplikacijai. Naujame projekte `config/cache.php` → `serializable_classes` leidžia tik `Illuminate\Support\Carbon` ir `Carbon\CarbonImmutable`. Tai išlaiko el. pašto 2FA galiojimo datų atkūrimą `file` / `database` talpyklose. Esamame projekte šį pakeitimą pritaikyk rankomis ir atkurk config cache.
 
 ## 4. Pasirenkami moduliai
+
+### Vartotojų valdymas (CRUD)
+
+Vieną kartą įjunk vartotojų valdymo ekraną:
+
+```bash
+php artisan dashboard:install-user-crud
+php artisan optimize:clear
+```
+
+Administracijoje atsidaryk **System → Users** (`/adm/users`). Čia galima ieškoti vartotojų, kurti, redaguoti ir trinti paskyras, keisti slaptažodžius bei suteikti arba atimti administratoriaus teises. Kasdieniam vartotojų valdymui CLI nebereikia. Pirmą administratorių, kol nėra kas prisijungia prie panelės, sukurk pagal pagrindinio diegimo instrukciją.
+
+Diegiklis patikrina `auth.providers.users.model` lentelės laukus ir sukuria tik `.dashboard-user-crud-installed` žymą; User modelio, migracijų ir aplikacijos resursų neperrašo. Prieš diegimą paleisk pagrindines dashboard migracijas. Pakartotinis diegimas failų nekeičia. Žymą commitink kartu su aplikacija. Papildomų MCP ar Sanctum priklausomybių nereikia.
+
+`dashboard.user_crud_enabled` numatytai remiasi žyma; rankinei integracijai galima nustatyti `true`, išjungimui – `false`. Aiškiai nustatyta `false` reikšmė turi pirmenybę prieš žymą. Po įjungimo ar konfigūracijos pakeitimo atkurk config ir route cache. Esami config failai be šio rakto taip pat atpažįsta žymą.
+
+Ekranas prieinamas tik administratoriams ir gerbia aplikacijos User policy. Savo paskyros ištrinti ar sau atimti admin teisių negalima. MCP techninės paskyros nerodomos ir per šį resursą nekeičiamos. `is_admin` nereikia įtraukti į User `$fillable`.
+
+Slaptažodis kuriant privalomas; redaguojant tuščias laukas palieka ankstesnį. Slaptažodžiai hashinami, pakeitus slaptažodį atnaujinamas „remember me“ tokenas. Nauja paskyra ir pakeistas el. paštas lieka nepatvirtinti; admin prisijungimo metu galioja įprastas el. pašto patvirtinimas ir privaloma 2FA. Automatinis pakvietimo laiškas nesiunčiamas. Pritaikytus User modelius su papildomais privalomais laukais integruok aplikacijoje.
 
 ### MCP serveris ir tokenai
 

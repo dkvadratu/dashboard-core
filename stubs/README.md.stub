@@ -12,6 +12,8 @@ Laravel aplikacija su `dkvadratu/dashboard-core`. Čia aprašyk projekto nustaty
 
 Sidebar apačioje `APP_VERSION` nuoroda atveria šį README ir CHANGELOG. Administratoriaus teisės: `php artisan dashboard:admin email`; atėmimas: `--revoke`.
 
+El. pašto 2FA kodai siunčiami iš karto per `sync`, be queue workerio. `QUEUE_CONNECTION` palik pagal kitų aplikacijos užduočių poreikius. Reikalingi veikiantys `MAIL_*` nustatymai; su `MAIL_MAILER=log` kodas rašomas į logą.
+
 ## Žurnalai ir talpykla
 
 `DASHBOARD_LOG_API`, `DASHBOARD_LOG_HTTP`, `DASHBOARD_LOGS_DETAILED` numatytai `false`. Detalus režimas saugo maskuotas antraštes ir struktūruotus kūnus. Papildyk `config/dashboard.php` → `redacted_keys` pagal projektą.
@@ -19,6 +21,8 @@ Sidebar apačioje `APP_VERSION` nuoroda atveria šį README ir CHANGELOG. Admini
 Dashboard cache valymas naudoja `Cache::flush()`; store skirk tik šiai aplikacijai. `config/cache.php` leidžia atkurti tik `Illuminate\Support\Carbon` ir `Carbon\CarbonImmutable`, kad veiktų el. pašto 2FA datos. Po config pakeitimų atkurk konfigūracijos talpyklą.
 
 ## Pasirenkami moduliai
+
+Vartotojų CRUD įjungia `php artisan dashboard:install-user-crud`; po to vykdyk `php artisan optimize:clear`. **System → Users** (`/adm/users`) leidžia kurti, redaguoti ir trinti vartotojus, keisti slaptažodžius bei admin teises be CLI. Commitink `.dashboard-user-crud-installed`. Savo paskyros ištrinti ar sau atimti admin teisių negalima; MCP techninės paskyros nevaldomos. Naujos paskyros turi nepatvirtintą el. paštą; pakvietimo laiškas automatiškai nesiunčiamas.
 
 MCP pagal nutylėjimą neįdiegtas. Jei jo reikia, į runtime priklausomybes pridėk `laravel/mcp:^1.1` ir `laravel/sanctum:^4.0`, paruošk User ir vykdyk `php artisan dashboard:install-mcp`. Tiksli eiga: `vendor/dkvadratu/dashboard-core/README.md`, skyrius „Pasirenkami moduliai“.
 

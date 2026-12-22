@@ -2,6 +2,7 @@
 
 ## Neišleista
 
+- Pasirenkamas vartotojų CRUD per `dashboard:install-user-crud`: **System → Users**, paskyrų kūrimas, redagavimas, trynimas, slaptažodžių ir administratoriaus teisių valdymas. Apsaugotas savo paskyros trynimas / admin teisių atėmimas ir MCP techninės paskyros.
 - Paketo `DashboardCoreServiceProvider` automatiškai parenka `sync` jungtį Filament 2FA laiškams aktyvuojant 2FA, prisijungiant ir pakartotinai siunčiant kodą. Kitų laiškų ir foninių užduočių eilės nesikeičia.
 
 ## v1.0.0 — 2026-11-24

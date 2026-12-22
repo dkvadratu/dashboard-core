@@ -1,6 +1,6 @@
 # Laravel Dashboard
 
-Versija: **v1.0.0**. [Pakeitimų istorija](CHANGELOG.md).
+Versija: **v1.1.0**. [Pakeitimų istorija](CHANGELOG.md).
 
 Viešas `dkvadratu/dashboard-core` Composer paketas Laravel administravimo projektams. Kiekviena aplikacija turi savo repozitoriją, konfigūraciją ir `composer.lock`; bendras dashboard kodas atnaujinamas per Composer.
 
@@ -30,7 +30,7 @@ Paketo GitHub repozitorijos šaknyje turi būti `composer.json` ir paskelbtas su
 composer create-project laravel/laravel mano-dashboard 13.11.0
 cd mano-dashboard
 composer config repositories.dashboard-core vcs https://github.com/dkvadratu/dashboard-core.git
-composer require 'dkvadratu/dashboard-core:^1.0'
+composer require 'dkvadratu/dashboard-core:^1.1'
 php artisan dashboard:install --fresh --no-interaction
 ```
 
@@ -182,7 +182,7 @@ php artisan test --compact
 
 Jei naudoji Boost, kūrimo aplinkoje papildomai vykdyk `php artisan dashboard:boost --no-interaction`. Peržiūrėk ir commitink `composer.lock`, aplikacijos pataisas bei sugeneruotas instrukcijas.
 
-`dashboard:install` nėra atnaujinimo komanda. Esami User/config/bootstrap/MCP failai ir migracijos priklauso aplikacijai; stubų pakeitimai jų neperrašo. `mfa_required=false` nuo šio pakeitimo nebeišjungia 2FA. Priklausomybių atskyrimą išleisk kaip nesuderinamą major leidimą, jei ankstesnė stabili versija jau naudojama: aplikacijos versijos apribojimą keisk sąmoningai pagal release pastabas. Naujo pirmo leidimo atveju galima pradėti nuo `v1.0.0`.
+`dashboard:install` nėra atnaujinimo komanda. Esami User/config/bootstrap/MCP failai ir migracijos priklauso aplikacijai; stubų pakeitimai jų neperrašo. `mfa_required=false` nuo šio pakeitimo nebeišjungia 2FA. Nuo `v1.1.0` el. pašto 2FA kodai siunčiami iš karto be papildomos konfigūracijos. Vartotojų valdymą galima įjungti atskirai komanda `php artisan dashboard:install-user-crud`.
 
 ## 6. Production diegimas
 

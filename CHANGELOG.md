@@ -1,9 +1,9 @@
 # Pakeitimų istorija
 
-## Neišleista
+## v1.1.0 — 2026-12-23
 
 - Pasirenkamas vartotojų CRUD per `dashboard:install-user-crud`: **System → Users**, paskyrų kūrimas, redagavimas, trynimas, slaptažodžių ir administratoriaus teisių valdymas. Apsaugotas savo paskyros trynimas / admin teisių atėmimas ir MCP techninės paskyros.
-- Paketo `DashboardCoreServiceProvider` automatiškai parenka `sync` jungtį Filament 2FA laiškams aktyvuojant 2FA, prisijungiant ir pakartotinai siunčiant kodą. Kitų laiškų ir foninių užduočių eilės nesikeičia.
+- Aktyvuojant 2FA, prisijungiant ir pakartotinai prašant kodo, Filament siunčia el. laišką iš karto per `sync` jungtį, net jei eilės darbuotojas sustabdytas. Kitų laiškų ir foninių užduočių eilės nesikeičia.
 
 ## v1.0.0 — 2026-11-24
 
